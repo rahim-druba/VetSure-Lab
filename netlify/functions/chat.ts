@@ -1,6 +1,6 @@
 /**
- * Netlify serverless function: /api/chat → Groq + Gemini with 429 fallbacks.
- * Set GROQ_API_KEY and/or VITE_API_KEY (or GEMINI_API_KEY) in Netlify env.
+ * Netlify serverless function: /api/chat → Groq.
+ * In Netlify: set GROQ_API_KEY (Scope: All or Functions), then trigger a new deploy.
  */
 
 const GROQ_CHAT_URL = 'https://api.groq.com/openai/v1/chat/completions';
@@ -71,8 +71,12 @@ export async function handler(
   }
 
   const { contents = [], config, model, tools, toolConfig } = parsed;
-  const groqKey = process.env.GROQ_API_KEY;
-  const geminiKey = process.env.VITE_API_KEY || process.env.GEMINI_API_KEY;
+  // Netlify: set GROQ_API_KEY in Site configuration → Environment variables, Scope "All" or "Functions"
+  const groqKey = (
+    process.env.GROQ_API_KEY ||
+    process.env.GROQ_KEY
+  )?.trim();
+  const geminiKey = (process.env.VITE_API_KEY || process.env.GEMINI_API_KEY)?.trim();
 
   const needsGemini = tools != null || toolConfig != null;
 
@@ -167,6 +171,6 @@ export async function handler(
 
   return send(500, {
     error:
-      'Missing API key. In Netlify: set GROQ_API_KEY (console.groq.com) or VITE_API_KEY / GEMINI_API_KEY (aistudio.google.com), then redeploy.',
+      'Chat needs GROQ_API_KEY. In Netlify: Site configuration → Environment variables → add GROQ_API_KEY (from console.groq.com). Set its Scope to "All" or "Functions", save, then Deploys → "Trigger deploy" → "Deploy site" (do not use Retry).',
   });
 }

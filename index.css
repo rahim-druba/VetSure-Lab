@@ -1,0 +1,39 @@
+/* Unilabs-inspired typography scale (unilabs.com/patients)
+   Hero: ~2rem-2.5rem | Section: ~1.5-1.75rem | Body: 1rem | Small: 0.875rem */
+:root {
+  --text-hero: 2rem;      /* ~32px - main headline */
+  --text-hero-md: 2.5rem;  /* ~40px on larger screens */
+  --text-section: 1.5rem;  /* ~24px - section titles */
+  --text-section-md: 1.875rem; /* ~30px */
+  --text-card: 1.25rem;    /* ~20px - card/subsection */
+  --text-body: 1rem;      /* 16px */
+  --text-lead: 1.125rem;   /* 18px - intro paragraphs */
+  --text-small: 0.875rem;  /* 14px */
+  --text-xs: 0.75rem;      /* 12px - labels, caps */
+  --text-stats: 2.25rem;   /* ~36px - stat numbers */
+}
+
+/* Responsive base – prevent horizontal scroll, safe area insets for mobile */
+html {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-size: var(--text-body);
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+/* Ensure images and media don't overflow */
+img, video, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Prevent long words from overflowing on mobile */
+p, h1, h2, h3, h4, span, a {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+

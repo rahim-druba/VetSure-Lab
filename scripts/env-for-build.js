@@ -3,8 +3,11 @@
  * Writes .env from process.env so Vite's loadEnv picks up Netlify/CI env vars at build time.
  * Netlify injects VITE_* vars into the build environment - this ensures they reach Vite.
  */
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const url = process.env.VITE_SUPABASE_URL;
 const key = process.env.VITE_SUPABASE_ANON_KEY;
